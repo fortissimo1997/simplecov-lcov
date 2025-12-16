@@ -21,7 +21,7 @@ module SimpleCov
           result.files.each { |file| write_lcov!(file) }
         end
 
-        puts "Lcov style coverage report generated for #{result.command_name} to #{lcov_results_path}"
+        puts "Lcov style coverage report generated for #{result.command_name} to #{lcov_results_path}" unless self.class.config.quiet
       end
 
       class << self

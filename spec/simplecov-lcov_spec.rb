@@ -159,6 +159,17 @@ module SimpleCov::Formatter
           it { expect(File.read(output_path)).to match(fixture_of_blank) }
         end
       end
+
+      context 'quiet mode' do
+        before {
+          LcovFormatter.config.quiet = true
+          LcovFormatter.new.format(simplecov_result)
+        }
+
+        it 'does not print anything' do
+          expect { LcovFormatter.new.format(simplecov_result) }.to output('').to_stdout
+        end
+      end
     end
   end
 
